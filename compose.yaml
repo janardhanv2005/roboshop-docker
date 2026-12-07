@@ -28,7 +28,7 @@ services:
       CATALOGUE_HOST: catalogue
       CATALOGUE_PORT: 8080
 
-  network:
+  networks:
     default:
       driver: bridge
       name: roboshop
