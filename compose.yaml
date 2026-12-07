@@ -48,7 +48,7 @@ services:
       DB_USER: shipping
       DB_PASSWORD: RoboShop@1
     depends_on:
-      mysql
+    - mysql
 
   rabbitmq:
     image: rabbitmq:3.13
