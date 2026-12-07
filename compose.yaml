@@ -3,12 +3,14 @@ services:
     build: ./mongodb
     image: mongodb:1.0.0
     container_name: mongodb
+
   catalogue:
     build: ./catalogue
     image: catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
+
   redis:
     image: redis:7.4.12
     container_name: redis
@@ -19,6 +21,7 @@ services:
     depends_on:
     - mongodb
     - redis
+
   cart:
     build: ./cart
     image: cart:1.0.0
@@ -27,6 +30,45 @@ services:
       ENV REDIS_HOST: redis
       CATALOGUE_HOST: catalogue
       CATALOGUE_PORT: 8080
+
+  mysql:
+    build: ./mysql
+    image: mysql:1.0.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
+
+  shipping:
+    build: ./shipping
+    image: shipping:1.0.0
+    container_name: shipping
+    environment:
+      CART_ENDPOINT: cart:8080
+      DB_HOST: mysql
+      DB_USER: shipping
+      DB_PASSWORD: RoboShop@1
+    depends_on:
+      mysql
+
+  rabbitmq:
+    image: rabbitmq:3.13
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
+
+  payment:
+    image: payment:1.0.0
+    build: ./payment
+    container_name: payment
+    environment:
+      CART_HOST: cart
+      CART_PORT: 8080
+      USER_HOST: user
+      USER_PORT: 8080
+      AMQP_HOST: rabbitmq
+      AMQP_USER: roboshop
+      AMQP_PASS: roboshop123
 
 networks:
   default:
