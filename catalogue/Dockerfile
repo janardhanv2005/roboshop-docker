@@ -12,7 +12,7 @@ EXPOSE 8080
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
 COPY --from=builder /app /app
-use roboshop
+USER roboshop
 CMD ["node", "server.js"]
 
 # FROM node:24.23.0
