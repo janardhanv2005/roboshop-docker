@@ -1,14 +1,14 @@
 services:
   mongodb:
     build: ./mongodb
-    image: mongodb:1.0.0
+    image: 25050809/mongodb:1.0.0
     container_name: mongodb
     volumes:
     - mongodb-data:/data/db
 
   catalogue:
     build: ./catalogue
-    image: catalogue:1.0.0
+    image: 25050809/catalogue:1.0.0
     container_name: catalogue
     environment:
       MONGO_URL: "mongodb://mongodb:27017/catalogue"
@@ -22,7 +22,7 @@ services:
     - redis-data:/data
   user:
     build: ./user
-    image: user:1.0.0
+    image: 25050809/user:1.0.0
     container_name: user
     depends_on:
     - mongodb
@@ -30,7 +30,7 @@ services:
 
   cart:
     build: ./cart
-    image: cart:1.0.0
+    image: 25050809/cart:1.0.0
     container_name: cart
     environment:
       ENV REDIS_HOST: redis
@@ -39,7 +39,7 @@ services:
 
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: 25050809/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -48,7 +48,7 @@ services:
 
   shipping:
     build: ./shipping
-    image: shipping:1.0.0
+    image: 25050809/shipping:1.0.0
     container_name: shipping
     environment:
       CART_ENDPOINT: cart:8080
@@ -68,7 +68,7 @@ services:
     - rabbitmq-data:/var/lib/rabbitmq
 
   payment:
-    image: payment:1.0.0
+    image: 25050809/payment:1.0.0
     build: ./payment
     container_name: payment
     environment:
@@ -83,7 +83,7 @@ services:
     - rabbitmq
   
   frontend:
-    image: frontend:1.0.0
+    image: 25050809/frontend:1.0.0
     build: ./frontend
     container_name: frontend
     ports: # -p 80:80
