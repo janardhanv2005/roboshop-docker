@@ -4,7 +4,7 @@ services:
     image: mongodb:1.0.0
     container_name: mongodb
     volumes:
-    - mongodb-data: /data/db
+    - mongodb-data:/data/db
 
   catalogue:
     build: ./catalogue
@@ -17,7 +17,7 @@ services:
     image: redis:7.4.12
     container_name: redis
     volumes:
-    - redis-data: /data
+    - redis-data:/data
   user:
     build: ./user
     image: user:1.0.0
@@ -42,7 +42,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
     volumes:
-      mysql-data: /var/lib/mysql
+      mysql-data:/var/lib/mysql
 
   shipping:
     build: ./shipping
@@ -63,7 +63,7 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
     volumes:
-      rabbitmq-data: /var/lib/rabittmq
+      rabbitmq-data:/var/lib/rabittmq
 
   payment:
     image: payment:1.0.0
