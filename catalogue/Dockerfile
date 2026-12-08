@@ -1,6 +1,5 @@
 FROM node:24.23.0-alpine3.24 As builder
 # creates /app directory and moves inside /app
-EXPOSE 8080
 WORKDIR /app
 COPY package.json *.js ./
 RUN npm install
