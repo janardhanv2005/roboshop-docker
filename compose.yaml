@@ -98,5 +98,11 @@ networks:
   default:
     driver: bridge
     name: roboshop
+
+volumes:
+  mongodb-data: # docker volume create mongodb-data
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
   
 
