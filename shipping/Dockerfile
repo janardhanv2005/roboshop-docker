@@ -5,7 +5,7 @@ COPY src ./src
 RUN mvn clean package
 RUN mv target/shipping.jar shipping.jar
 
-FROM maven:3.10.2-eclipse-temurin-25
+FROM eclipse-temurin:25-jre-alpine
 EXPOSE 8080
 WORKDIR /app
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
