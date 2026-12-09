@@ -1,8 +1,25 @@
-FROM node:24
+FROM node:24.23.0-alpine3.24 As builder
+# creates /app directory and moves inside /app
 WORKDIR /app
-COPY package.json ./
-COPY *.js ./
+COPY package.json *.js ./
 RUN npm install
-ENV REDIS_URL="redis://redis:6379" \
-    MONGO_URL="mongodb://mongodb:27017/users"
+
+
+FROM node:24.23.0-alpine3.24
+WORKDIR /app
+EXPOSE 8080
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
+COPY --from=builder /app /app
+USER roboshop
 CMD ["node", "server.js"]
+
+
+# FROM node:24
+# WORKDIR /app
+# COPY package.json ./
+# COPY *.js ./
+# RUN npm install
+# ENV REDIS_URL="redis://redis:6379" \
+#     MONGO_URL="mongodb://mongodb:27017/users"
+# CMD ["node", "server.js"]
