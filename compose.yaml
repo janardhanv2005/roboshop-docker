@@ -25,7 +25,7 @@ services:
     image: 25050809/user:1.0.0
     container_name: user
     environment:
-      REDIS_URL: "redis://redis:6379" \
+      REDIS_URL: "redis://redis:6379"
       MONGO_URL: "mongodb://mongodb:27017/users"
     depends_on:
     - mongodb
